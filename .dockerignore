@@ -1,0 +1,36 @@
+# Keep the build context small and reproducible.
+
+# VCS
+.git
+.gitignore
+
+# Docs & project meta (not needed inside the image)
+*.md
+LICENSE
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+
+# Docker files themselves
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# Local env / secrets
+.env
+.env.*
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Local build output
+/office2pdf
+office2pdf.exe
+*.exe
+/dist/
+/bin/

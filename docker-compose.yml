@@ -1,0 +1,13 @@
+services:
+  office2pdf:
+    build: .
+    ports:
+      - "8888:8080"
+    environment:
+      API_KEY: ${API_KEY:?set API_KEY in .env or shell}
+      LO_CONCURRENCY: "2"          # parallel soffice processes
+      CONVERT_TIMEOUT_SECONDS: "120"
+      MAX_UPLOAD_MB: "50"
+    tmpfs:
+      - /tmp/office2pdf:size=512m    # job files in RAM, gone on restart
+    restart: unless-stopped
